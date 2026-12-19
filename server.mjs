@@ -1,0 +1,3 @@
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';
+const root=process.cwd(),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'};
+http.createServer((req,res)=>{let u=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(u==='/')u='/index.html';let file=path.join(root,u);if(!file.startsWith(root)){res.writeHead(403);return res.end();}fs.readFile(file,(e,data)=>{if(e){res.writeHead(404);return res.end('Not found');}res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(data);});}).listen(5173,'0.0.0.0',()=>console.log('OPEN ROAD running at http://localhost:5173'));

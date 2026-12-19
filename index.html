@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07111b" />
+  <meta name="description" content="OPEN ROAD — a 3D browser-based car driving simulator." />
+  <title>OPEN ROAD — Real Car Simulator</title>
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+    <div id="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">OR</span><div><strong>OPEN ROAD</strong><small>REAL CAR SIMULATOR</small></div></div>
+      <div class="top-actions"><span class="world-tag"><i></i> WESTERN GHATS • INDIA</span><button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <section id="menu" class="menu-screen">
+      <div class="menu-copy"><div class="eyebrow">YOUR ROAD. YOUR RULES.</div><h1>FIND YOUR<br><em>OPEN ROAD.</em></h1><p>Leave the city behind. Take the long way home.</p>
+        <div class="menu-buttons"><button id="drive-btn" class="primary-btn">START DRIVING <span>↗</span></button><button id="garage-btn" class="secondary-btn">GARAGE</button></div>
+        <div class="menu-foot"><span>FREE ROAM</span><span>•</span><span>INDIA INSPIRED WORLD</span><span>•</span><span>WEB EDITION 1.0</span></div>
+      </div>
+      <div class="menu-car-label"><span>01 / 03</span><strong id="menu-car-name">AURORA SEDAN</strong><small>COMFORT • BALANCED • AUTOMATIC</small></div>
+    </section>
+    <section id="garage" class="panel hidden"><div class="panel-head"><div><span class="eyebrow">YOUR COLLECTION</span><h2>THE GARAGE</h2></div><button class="close-btn" data-close>✕</button></div><div id="vehicle-options" class="vehicle-options"></div><div class="garage-bottom"><label>BODY COLOUR <input id="paint-picker" type="color" value="#b9c7d5"></label><button id="garage-drive" class="primary-btn">DRIVE THIS CAR ↗</button></div></section>
+    <section id="pause-panel" class="panel compact hidden"><div class="panel-head"><div><span class="eyebrow">SESSION PAUSED</span><h2>TAKE A BREATHER</h2></div><button class="close-btn" data-close>✕</button></div><div class="pause-actions"><button id="resume-btn" class="primary-btn">RESUME DRIVING</button><button id="restart-btn" class="secondary-btn">RESET POSITION</button><button id="menu-btn" class="secondary-btn">MAIN MENU</button></div></section>
+    <section id="settings" class="panel compact hidden"><div class="panel-head"><div><span class="eyebrow">TUNE YOUR EXPERIENCE</span><h2>SETTINGS</h2></div><button class="close-btn" data-close>✕</button></div><div class="setting-row"><label for="quality">GRAPHICS</label><select id="quality"><option>Low</option><option selected>High</option><option>Ultra</option></select></div><div class="setting-row"><label for="weather">WEATHER</label><select id="weather"><option value="clear">Clear</option><option value="rain">Rain</option><option value="fog">Morning fog</option></select></div><div class="setting-row"><label for="time-of-day">TIME OF DAY</label><select id="time-of-day"><option value="day">Day</option><option value="sunset">Sunset</option><option value="night">Night</option></select></div><div class="setting-row"><label for="traffic-level">TRAFFIC DENSITY</label><select id="traffic-level"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div><div class="setting-row"><label for="transmission">TRANSMISSION</label><select id="transmission"><option value="auto">Automatic</option><option value="manual">Manual</option></select></div></section>
+    <div id="hud" class="hud hidden">
+      <div class="hud-left"><div class="speed-card"><div class="speed-value" id="speed">000</div><div class="speed-unit">KM/H</div></div><div class="gear-card"><span>GEAR</span><strong id="gear">D</strong></div></div>
+      <div class="hud-right"><div class="mini-stat"><span>RPM</span><strong id="rpm">0.8</strong><div class="rpm-track"><i id="rpm-bar"></i></div></div><div class="mini-stat"><span>FUEL</span><strong id="fuel">86%</strong><div class="fuel-track"><i></i></div></div></div>
+      <div class="hud-bottom"><div class="location-pill"><span class="location-dot"></span><span id="location-name">KUNDANAHALLI OUTSKIRTS</span></div><div class="hud-controls"><button id="camera-btn" title="Change camera">CAM <b>C</b></button><button id="lights-btn" title="Headlights">LIGHTS <b>L</b></button><button id="settings-btn" title="Settings">⚙</button></div></div>
+      <div class="help-hint" id="help-hint">WASD / ARROWS TO DRIVE <span>•</span> C CAMERA <span>•</span> SPACE HANDBRAKE</div>
+    </div>
+    <div id="mobile-controls" class="mobile-controls hidden"><div class="steer-pad"><button data-control="left">◀</button><button data-control="right">▶</button></div><div class="pedals"><button data-control="brake">BRAKE</button><button data-control="accelerate" class="accelerator">GAS</button></div><div class="mobile-extra"><button data-control="handbrake">HB</button><button id="mobile-camera">CAM</button><button id="mobile-horn">HORN</button></div></div>
+    <div id="toast" class="toast"></div>
+    <div id="loading" class="loading"><div class="loading-logo">OPEN<span>ROAD</span></div><div class="loading-line"><i></i></div><small>PREPARING YOUR DRIVE</small></div>
+  </div>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
